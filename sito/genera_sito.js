@@ -286,6 +286,7 @@ function main() {
   const verbaliE = documentiDatati("verbali/esterni", RE_VERBALE, verbale("esterno"));
   const verbaliI = documentiDatati("verbali/interni", RE_VERBALE, verbale("interno"));
   const diari = documentiDatati("diari-di-bordo", RE_DATA, (g) => `Diario di bordo ${g.d}`);
+  const sal = documentiDatati("sal", RE_DATA, () => "Presentazione del SAL");
 
   const sostituzioni = {
     "{{LETTERA}}": bloccoLettere(lettere),
@@ -296,6 +297,7 @@ function main() {
     "{{VERBALI_ESTERNI}}": lineaDelTempo(verbaliE, "Nessun verbale esterno pubblicato."),
     "{{VERBALI_INTERNI}}": lineaDelTempo(verbaliI, "Nessun verbale interno pubblicato."),
     "{{DIARI}}": binario(diari, "Nessun diario di bordo pubblicato."),
+    "{{SAL}}": lineaDelTempo(sal, "Nessuna presentazione pubblicata."),
     "{{NAV_CANDIDATURA}}": candidatura.length ? '<a href="#candidatura">Candidatura</a>' : "",
     "{{CANDIDATURA}}": sezioneCandidatura(candidatura),
     "{{AGGIORNATO}}": fs.existsSync(DOCUMENTI) ? dataUltimaModifica(DOCUMENTI) : aaaammgg(new Date()),
@@ -311,7 +313,7 @@ function main() {
   copiaCartella(path.join(SITO, "assets"), path.join(OUT, "assets"));
   if (fs.existsSync(DOCUMENTI)) copiaCartella(DOCUMENTI, path.join(OUT, "documenti"));
 
-  const totale = [tutteLeLettere, tuttiIGestionali, tecnici, interni, verbaliE, verbaliI, diari]
+  const totale = [tutteLeLettere, tuttiIGestionali, tecnici, interni, verbaliE, verbaliI, diari, sal]
     .reduce((n, l) => n + l.length, 0);
   console.log(`Sito generato in ${relativo(OUT)}/ con ${totale} documenti pubblicati.`);
 }

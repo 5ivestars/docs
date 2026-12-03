@@ -21,6 +21,7 @@ docs/
 │   ├── verbali/
 │   │   ├── esterni/                 verbali con proponente e committente
 │   │   └── interni/                 verbali delle riunioni del gruppo
+│   ├── sal/                         presentazioni dei SAL con Vimar
 │   └── diari-di-bordo/              diari di bordo in PDF
 ├── sito/                            codice del sito
 │   ├── genera_sito.js               genera la pagina a partire da documenti/
@@ -30,7 +31,7 @@ docs/
 └── .gitignore
 ```
 
-La suddivisione dei documenti segue il regolamento del progetto didattico: documentazione esterna (gestionale e tecnica), documentazione interna e verbali.
+La suddivisione dei documenti segue il regolamento del progetto didattico: documentazione esterna (gestionale e tecnica), documentazione interna e verbali. Accanto ai verbali esterni ci sono le presentazioni mostrate a Vimar nei SAL.
 
 ## Nomi dei file
 
@@ -40,11 +41,12 @@ La suddivisione dei documenti segue il regolamento del progetto didattico: docum
 | `esterni/gestionali/`, `esterni/tecnici/`, `interni/` | `NomeDocumento_vX.Y.Z.pdf` |
 | `verbali/esterni/` | `VE_AAAA-MM-GG.pdf`; con più incontri esterni nello stesso giorno `VE_AAAA-MM-GG_Azienda.pdf` (per esempio `VE_2026-10-28_Halue.pdf`) |
 | `verbali/interni/` | `VI_AAAA-MM-GG.pdf` |
+| `sal/` | `SAL_AAAA-MM-GG.pdf`, con la data del SAL |
 | `diari-di-bordo/` | `DiarioDiBordo_AAAA-MM-GG.pdf` |
 
 ## Pubblicare un documento
 
-1. Il documento viene verificato e approvato secondo le Norme di Progetto.
+1. Il documento viene verificato e approvato secondo le Norme di Progetto. La presentazione di un SAL si pubblica dopo il SAL, così come è stata mostrata a Vimar.
 2. Il PDF viene caricato nella cartella giusta di `documenti/`, anche dal sito di GitHub (**Add file → Upload files**).
 3. La GitHub Action **Pubblica sito** rigenera e pubblica il sito in uno o due minuti; l'avanzamento si vede nella scheda **Actions**.
 

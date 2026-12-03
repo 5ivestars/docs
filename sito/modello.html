@@ -41,6 +41,7 @@
         <a href="#lettera">Lettera</a>
         <a href="#documenti">Documenti</a>
         <a href="#verbali">Verbali</a>
+        <a href="#sal">SAL</a>
         <a href="#diari">Diari di bordo</a>
         {{NAV_CANDIDATURA}}
         <a href="#gruppo">Gruppo</a>
@@ -123,6 +124,12 @@
             {{VERBALI_INTERNI}}
           </div>
         </div>
+      </section>
+
+      <section id="sal" class="sezione" aria-labelledby="t-sal">
+        <h2 id="t-sal">SAL con Vimar</h2>
+        <p class="nota">Le presentazioni mostrate a Vimar negli stati di avanzamento dei lavori (SAL). Il verbale di ogni SAL è tra i verbali esterni.</p>
+        {{SAL}}
       </section>
 
       <section id="diari" class="sezione" aria-labelledby="t-diari">
@@ -244,7 +251,7 @@
       calcola();
     })();
 
-    // Linee del tempo di verbali e diari, ed elenchi dei documenti: ognuno si anima quando entra
+    // Linee del tempo di verbali, SAL e diari, ed elenchi dei documenti: ognuno si anima quando entra
     // nella pagina, dal documento più vecchio al più recente.
     (function () {
       if (!document.documentElement.classList.contains("anima")) return;
